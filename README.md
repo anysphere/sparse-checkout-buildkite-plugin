@@ -56,6 +56,10 @@ The cleanup removes `.git/config.worktree` and unsets `extensions.worktreeConfig
 
 Enable verbose logging with bash execution tracing (`set -x`). This shows each command being executed and can help debug issues with ssh-keyscan, git operations, or other checkout problems. When enabled, you'll see detailed output including command arguments and any error messages from underlying tools.
 
+#### `verbose_clean` ('true' or 'false')
+
+Whether to run `git clean` without the quiet (`-q`) flag. Defaults to `false`, which runs `git clean -ffxdq`. When set to `true`, the hook runs `git clean -ffxd` instead so Git prints the paths of files it removes. Use this when you want visibility into what was cleaned from the working tree (for example, debugging bloated workspaces).
+
 #### `merge_ref_retry_attempts` (integer)
 
 How many times to try fetching the GitHub pull-request merge ref (`refs/pull/<n>/merge`) when using merge-ref checkout (see `BUILDKITE_PULL_REQUEST_USING_MERGE_REFSPEC` below). Defaults to `3`. Between attempts the hook waits 2 seconds after the first failure and 5 seconds after later failures. Set to `0` to skip merge-ref fetch attempts and fall back immediately.

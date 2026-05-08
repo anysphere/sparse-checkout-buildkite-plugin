@@ -121,6 +121,25 @@ setup() {
   unstub git
 }
 
+@test "Verbose clean uses git clean without quiet flag" {
+  export BUILDKITE_PLUGIN_SPARSE_CHECKOUT_CLEAN_CHECKOUT="false"
+  export BUILDKITE_PLUGIN_SPARSE_CHECKOUT_VERBOSE_CLEAN="true"
+
+  stub ssh-keyscan "* : echo 'keyscan'"
+  stub git "clean -ffxd : echo 'git clean verbose'"
+  stub git "fetch --depth 1 origin * : echo 'git fetch'"
+  stub git "sparse-checkout set * * : echo 'git sparse-checkout'"
+  stub git "checkout * : echo 'checkout'"
+
+  run "$PWD"/hooks/checkout
+
+  assert_success
+  assert_output --partial 'git clean verbose'
+
+  unstub ssh-keyscan
+  unstub git
+}
+
 @test "Clean checkout enabled performs aggressive cleanup" {
   export BUILDKITE_PLUGIN_SPARSE_CHECKOUT_CLEAN_CHECKOUT="true"
 

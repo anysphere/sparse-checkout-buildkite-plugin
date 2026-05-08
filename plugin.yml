@@ -16,6 +16,9 @@ configuration:
     clean_checkout:
       type: boolean
       default: false
+    verbose_clean:
+      type: boolean
+      default: false
     cleanup_sparse_state:
       type: boolean
       default: false

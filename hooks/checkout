@@ -29,6 +29,13 @@ fi
 
 SKIP_SSH_KEYSCAN_OPTION="$(plugin_read_config SKIP_SSH_KEYSCAN "false")"
 CLEAN_CHECKOUT_OPTION="$(plugin_read_config CLEAN_CHECKOUT "false")"
+VERBOSE_CLEAN_OPTION="$(plugin_read_config VERBOSE_CLEAN "false")"
+
+if [[ "${VERBOSE_CLEAN_OPTION}" = "true" ]]; then
+  GIT_CLEAN_FLAGS="-ffxd"
+else
+  GIT_CLEAN_FLAGS="-ffxdq"
+fi
 
 MERGE_REF_RETRY_ATTEMPTS="$(plugin_read_config MERGE_REF_RETRY_ATTEMPTS "3")"
 
@@ -87,9 +94,9 @@ if [[ "${CLEAN_CHECKOUT_OPTION}" = "true" ]]; then
   git reset --hard HEAD 2>/dev/null || true
   # Clean untracked and ignored files
   # Must run AFTER reset to also clean files that were previously tracked
-  git clean -ffxdq 2>/dev/null || true
+  git clean "$GIT_CLEAN_FLAGS" 2>/dev/null || true
 else
-  git clean -ffxdq
+  git clean "$GIT_CLEAN_FLAGS"
 fi
 
 FETCH_FLAGS=()
